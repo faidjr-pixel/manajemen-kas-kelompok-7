@@ -1,6 +1,6 @@
 class Menu:
-def __init__(self, manajemen_kas):
-        self.kas  = manajemen_kas
+        def __init__(self, manajemen_kas):
+        self.manajemen.tambah_transaksi  = manajemen_kas
 
     def tampilkan_header(self, judul):
         print("\n" + "=" * 45)
