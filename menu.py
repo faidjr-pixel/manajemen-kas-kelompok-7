@@ -1,3 +1,5 @@
+""" modul antarmuka menu console untuk aplikasi kas kelompok 7."""
+
 class MenuKas:
 def _init_(self, manajemen_kas):
         self.manajemen = manajemen_kas
