@@ -34,3 +34,9 @@ class Transaksi:
             f"{self.jenis.capitalize()} | "
             f"Rp {rupiah}"
         )
+if __name__ == "__main__":
+    transaksi = Transaksi(
+            "TR001", "2026-12-09", "Iuran anggota",
+            "pemasukan", 500000
+    )
+    print(transaksi.tampilkan_info())
