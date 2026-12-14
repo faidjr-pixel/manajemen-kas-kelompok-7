@@ -1,5 +1,7 @@
+from transaksi import Transaksi
+
 class Menu:
-    def _init_(self, manajemen_kas):
+    def __init__(self, manajemen_kas):
         self.kas = manajemen_kas
 
     def tampilkan_header(self, judul):
@@ -133,7 +135,81 @@ class Menu:
         hasil = self.kas.cari(kata_kunci)
         self.tampilkan_daftar(hasil)
 
+   
     def menu_ubah(self):
         self.tampilkan_header("UBAH DATA TRANSAKSI")
 
-        id_ubah = input("ID transaksi: ").strip()…
+        id_ubah = input("ID transaksi: ").strip().upper()
+
+        transaksi_lama = self.kas.data.get(id_ubah)
+
+        if transaksi_lama is None:
+            print("[!] Transaksi tidak ditemukan.")
+            return
+
+        tanggal_baru = input(
+            "Tanggal baru (YYYY-MM-DD): "
+        ).strip()
+
+        keterangan_baru = input(
+            "Keterangan baru: "
+        ).strip()
+
+        nominal_baru = self.input_nominal(
+            "Nominal baru (Rp): "
+        )
+
+        try:
+            transaksi_baru = Transaksi(
+                id_ubah,
+                tanggal_baru,
+                keterangan_baru,
+                transaksi_lama.jenis,
+                nominal_baru
+            )
+
+            if self.kas.ubah(id_ubah, transaksi_baru):
+                print("[+] Transaksi berhasil diubah.")
+            else:
+                print("[!] Transaksi gagal diubah.")
+
+        except ValueError as error:
+            print("[!] Input tidak valid:", error)
+
+    def menu_hapus(self):
+        self.tampilkan_header("HAPUS TRANSAKSI")
+
+        id_hapus = input("ID transaksi: ").strip().upper()
+
+        konfirmasi = input(
+            f"Yakin menghapus '{id_hapus}'? (y/n): "
+        ).strip().lower()
+
+        if konfirmasi == "y":
+            if self.kas.hapus(id_hapus):
+                print("[+] Transaksi berhasil dihapus.")
+            else:
+                print("[!] Transaksi tidak ditemukan.")
+        else:
+            print("[i] Penghapusan dibatalkan.")
+
+    def menu_ringkasan(self):
+        self.tampilkan_header("RINGKASAN SALDO KAS")
+
+        print(
+            "Total pemasukan   :",
+            self.rupiah(self.kas.total_pemasukan())
+        )
+
+        print(
+            "Total pengeluaran :",
+            self.rupiah(self.kas.total_pengeluaran())
+        )
+
+        print(
+            "Saldo akhir       :",
+            self.rupiah(self.kas.hitung_saldo())
+        )
+
+        print("=" * 45)
+ 
