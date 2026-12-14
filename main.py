@@ -1,9 +1,13 @@
 
+
+from manajemen_kas import ManajemenKas
+from menu import Menu
+
+
 def main():
-    print("====================================")
-    print("     APLIKASI MANAJEMEN KAS")
-    print("           KELOMPOK 7")
-    print("====================================")
+    manajemen_kas = ManajemenKas()
+    menu = Menu(manajemen_kas)
+    menu.jalankan()
 
 
 if __name__ == "__main__":
