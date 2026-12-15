@@ -28,7 +28,7 @@ class Menu:
     def jalankan(self):
         while True:
             self.tampilkan_header(
-                "APLIKASI PENGELOLAAN KAS KELOMPOK"
+                "SISTEM KEUANGAN KELOMPOK"
             )
 
             print("1. Tambah Pemasukan")
