@@ -119,4 +119,8 @@ menggunakan Python dan konsep OOP secara kolaboratif.
 
 Berdasarkan 15 skenario pengujian, seluruh fitur yang diuji
 berhasil berjalan sesuai dengan kebutuhan aplikasi.
+<<<<<<< HEAD
 Catatan uji konflik versi B
+=======
+Catatan uji konflik versi A
+>>>>>>> fitur-a
